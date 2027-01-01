@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezky & Yola ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#fff8fa;color:#49323b}
+header{
+ min-height:85vh;display:flex;align-items:center;
+ justify-content:center;text-align:center;position:relative;
+ padding:30px;
+ background:radial-gradient(circle at 20% 20%,#f8dce6,transparent 45%),
+ radial-gradient(circle at 80% 80%,#f5d5e0,transparent 40%),#fff8fa;
+}
+nav{
+ position:absolute;top:0;left:0;width:100%;
+ padding:25px 7%;display:flex;justify-content:space-between;
+ align-items:center;
+}
+.logo{font-family:'Playfair Display';font-size:22px}
+nav div:last-child{display:flex;gap:18px}
+nav a{font-size:11px;text-decoration:none;color:#896c77}
+.hero-tag{font-size:10px;letter-spacing:4px;color:#b77c91}
+h1{font:500 clamp(50px,10vw,95px) 'Playfair Display';margin-top:20px}
+h1 span{color:#d68ca4;font-style:italic}
+.hero p{color:#927b85;font-size:13px;line-height:1.9;margin:20px auto;max-width:400px}
+.heart{font-size:28px;color:#d98ba3;margin:20px}
+.btn{display:inline-block;background:#d98ba3;color:white;padding:14px 25px;border-radius:30px;text-decoration:none;font-size:11px}
+.section{max-width:1100px;margin:auto;padding:85px 7%}
+.label{font-size:10px;letter-spacing:4px;color:#d38aa1;margin-bottom:15px}
+.heading{font:500 clamp(30px,5vw,46px) 'Playfair Display';margin-bottom:15px}
+.sub{font-size:13px;color:#9b818b;line-height:1.9}
+.beginning{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.story{
+ background:#f9e8ee;border-radius:20px;padding:35px;
+ line-height:1.9;font-size:14px;
+}
+.story h3{font:26px 'Playfair Display';margin-bottom:15px}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+.memory{background:white;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px #b8798910}
+.memory img{width:100%;height:230px;object-fit:cover;display:block}
+.info{padding:17px}
+.info h3{font:20px 'Playfair Display';margin-bottom:8px}
+.info small{font-size:10px;color:#d38aa1;display:block;margin-bottom:10px}
+.info p{font-size:12px;color:#927b85;line-height:1.7}
+.empty{grid-column:1/-1;text-align:center;padding:45px;border:1px dashed #e9c7d2;border-radius:15px;color:#b99aa5;font-size:13px}
+footer{background:#f9e8ee;text-align:center;padding:55px 20px}
+footer h2{font:30px 'Playfair Display'}
+footer p{font-size:11px;color:#9b818b;margin-top:12px}
+@media(max-width:650px){
+ nav{padding:20px}
+ nav div:last-child{gap:10px}
+ nav a{font-size:9px}
+ .beginning{grid-template-columns:1fr;gap:25px}
+ .section{padding:65px 20px}
+ .gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+ .memory img{height:160px}
+ .info{padding:12px}
+}
+@media(max-width:380px){
+ .gallery{grid-template-columns:1fr}
+ .memory img{height:220px}
+}
+</style>
+</head>
+<body>
+
+<header id="home">
+<nav>
+ <div class="logo">R <span style="color:#d98ba3">&</span> Y.</div>
+ <div>
+  <a href="#beginning">STORY</a>
+  <a href="#daily">DAILY</a>
+  <a href="#happy">GALLERY</a>
+ </div>
+</nav>
+
+<div>
+ <div class="hero-tag">A LITTLE STORY ABOUT US</div>
+ <h1>Rezky <span>& Yola</span></h1>
+ <div class="heart">♡</div>
+ <p>Two people, countless memories, and a story that we keep writing together.</p>
+ <a class="btn" href="#beginning">EXPLORE OUR STORY ↓</a>
+</div>
+</header>
+
+<section class="section beginning" id="beginning">
+ <div>
+  <div class="label">01 — THE BEGINNING</div>
+  <h2 class="heading">It all started<br>with a hello.</h2>
+  <p class="sub">Setiap cerita punya awal. Di sinilah perjalanan Rezky dan Yola dimulai.</p>
+ </div>
+ <div class="story">
+  <h3>Our first chapter ♡</h3>
+  <p id="beginText"></p>
+ </div>
+</section>
+
+<section class="section" id="daily">
+ <div class="label">02 — EVERYDAY LIFE</div>
+ <h2 class="heading">Little things, big memories.</h2>
+ <p class="sub">Keseharian sederhana yang selalu punya cerita.</p>
+ <div class="gallery" id="dailyGallery"></div>
+</section>
+
+<section class="section" id="happy">
+ <div class="label">03 — HAPPY MOMENTS</div>
+ <h2 class="heading">Our happiest days.</h2>
+ <p class="sub">Kumpulan momen bahagia yang ingin selalu diingat.</p>
+ <div class="gallery" id="happyGallery"></div>
+</section>
+
+<footer>
+ <h2>Rezky & Yola ♡</h2>
+ <p>Made with love, for our little story.</p>
+ <p>© 2027 — OUR MEMORIES</p>
+</footer>
+
+<script>
+
+// ==================================
+// EDIT WEBSITE KAMU MULAI DARI SINI
+// ==================================
+
+// CERITA AWAL KENALAN
+const beginningStory = `
+Semua berawal dari sebuah perkenalan sederhana.
+Tidak pernah menyangka kita akan memiliki
+begitu banyak cerita bersama.
+
+Dan sekarang, kita punya banyak kenangan
+yang ingin selalu disimpan.
+`;
+
+// DAFTAR FOTO DAN KENANGAN
+const memories = [
+
+ {
+  category:"daily",
+  title:"Our Little Day",
+  date:"2027-01-01",
+  desc:"Hari sederhana yang menyenangkan bersama Yola.",
+  photo:"images/hari-pertama.jpg"
+ },
+
+ {
+  category:"happy",
+  title:"Beautiful Memories",
+  date:"2027-01-01",
+  desc:"Salah satu momen bahagia yang ingin selalu diingat.",
+  photo:"images/foto-bahagia.jpg"
+ },
+
+ // TAMBAHKAN FOTO BARU DI BAWAH INI
+
+];
+
+// ==================================
+// JANGAN UBAH BAGIAN BAWAH JIKA TIDAK PERLU
+// ==================================
+
+document.getElementById("beginText").textContent=beginningStory;
+
+function render(){
+
+ const daily=document.getElementById("dailyGallery");
+ const happy=document.getElementById("happyGallery");
+
+ daily.innerHTML="";
+ happy.innerHTML="";
+
+ memories.forEach(memory=>{
+
+  const card=document.createElement("article");
+  card.className="memory";
+
+  const img=document.createElement("img");
+  img.src=memory.photo;
+  img.alt=memory.title;
+
+  const info=document.createElement("div");
+  info.className="info";
+
+  const title=document.createElement("h3");
+  title.textContent=memory.title;
+
+  const date=document.createElement("small");
+  date.textContent="♡ "+memory.date;
+
+  const desc=document.createElement("p");
+  desc.textContent=memory.desc;
+
+  info.append(title,date,desc);
+  card.append(img,info);
+
+  if(memory.category==="daily"){
+   daily.appendChild(card);
+  }else if(memory.category==="happy"){
+   happy.appendChild(card);
+  }
+
+ });
+
+ if(!daily.children.length){
+  daily.innerHTML='<div class="empty">Our daily memories will appear here ♡</div>';
+ }
+
+ if(!happy.children.length){
+  happy.innerHTML='<div class="empty">Our happy moments will appear here ♡</div>';
+ }
+
+}
+
+render();
+
+</script>
+</body>
+</html>
